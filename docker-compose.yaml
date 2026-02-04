@@ -1,0 +1,19 @@
+services:
+    api:
+        build:
+            dockerfile: strapi/dockerfile
+        container_name: cms-api
+        volumes:
+          - ./:usr/src/api
+          - ./usr/src/api/node_modules
+        ports:
+            - "3030:1337"
+        networks:
+            - vnet
+        cap_add:
+            - NET_ADMIN
+networks:
+    vnet:
+        driver: bridge
+        driver_opts:
+            com.docker.network.driver.mtu: 1450
