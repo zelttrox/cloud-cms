@@ -1,19 +1,33 @@
 services:
-    api:
-        build:
-            dockerfile: strapi/dockerfile
-        container_name: cms-api
-        volumes:
-          - ./:usr/src/api
-          - ./usr/src/api/node_modules
-        ports:
-            - "3030:1337"
-        networks:
-            - vnet
-        cap_add:
-            - NET_ADMIN
+  api:
+    build:
+      context: ./strapi
+      dockerfile: dockerfile
+    container_name: cms-api
+    restart: unless-stopped
+    ports:
+      - "3030:1337"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_CLIENT=postgres
+      - DATABASE_URL=${DATABASE_URL}
+      - DATABASE_SSL=true
+      - APP_KEYS=${APP_KEYS}
+      - API_TOKEN_SALT=${API_TOKEN_SALT}
+      - ADMIN_JWT_SECRET=${ADMIN_JWT_SECRET}
+      - TRANSFER_TOKEN_SALT=${TRANSFER_TOKEN_SALT}
+      - JWT_SECRET=${JWT_SECRET}
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY}
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:1337/_health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
 networks:
-    vnet:
-        driver: bridge
-        driver_opts:
-            com.docker.network.driver.mtu: 1450
+  default:
+    driver: bridge

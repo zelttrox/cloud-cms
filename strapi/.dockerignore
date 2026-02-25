@@ -1,0 +1,15 @@
+node_modules
+.tmp
+.cache
+.git
+build
+dist
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.strapi
+.strapi-updater.json
+public/uploads/*
+!public/uploads/.gitkeep

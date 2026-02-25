@@ -1,12 +1,24 @@
-FROM node:18-alpine
+# Strapi with Node 20
+FROM node:20-slim
 
 WORKDIR /app
 
-COPY strapi/package.json strapi/package-lock.json
-RUN npm install
+# Install dependencies
+COPY package.json package-lock.json ./
+RUN npm ci
 
-COPY /. /.
-RUN npm build
+# Copy source files
+COPY . .
 
-EXPOSE 3030
-CMD ["npm", "run", "dev"]
+# Build admin panel
+RUN npm run build
+
+# Create non-root user
+RUN groupadd -g 1001 strapi && \
+    useradd -u 1001 -g strapi --no-create-home strapi && \
+    chown -R strapi:strapi /app
+
+USER strapi
+
+EXPOSE 1337
+CMD ["npm", "run", "develop"]

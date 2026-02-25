@@ -1,2 +1,39 @@
-app/node_modules
-strapi/node_modules
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Strapi
+strapi/.tmp/
+strapi/.cache/
+strapi/build/
+strapi/dist/
+strapi/.strapi/
+strapi/.strapi-updater.json
+strapi/.strapi-cloud.json
+strapi/public/uploads/*
+!strapi/public/uploads/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Docker
+.docker/
+
+
+Azure_keys/
+Azure_keys
